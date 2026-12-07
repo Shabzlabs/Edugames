@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -195,7 +196,6 @@
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
 
-
     .tool-note {
       max-width: 720px;
       margin: 0 auto 18px;
@@ -279,6 +279,39 @@
       font-weight: 700;
       line-height: 1.45;
       margin: 0;
+    }
+
+    /* REMOVE NAMES CHECKBOX */
+
+    .remove-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 18px;
+      flex-wrap: wrap;
+    }
+
+    .remove-option input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: #3b82f6;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .remove-option label {
+      color: #1d4ed8;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remove-option input:disabled,
+    .remove-option input:disabled + label {
+      cursor: not-allowed;
+      opacity: 0.6;
     }
 
     .info-grid {
@@ -477,6 +510,13 @@
       box-shadow: 0 2px 0 #1d4ed8;
     }
 
+    .reset-btn:disabled,
+    .apply-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     #result {
       margin-top: 22px;
       font-size: 1.5rem;
@@ -546,6 +586,7 @@
       color: #ea580c;
       line-height: 1.1;
       margin-bottom: 22px;
+      overflow-wrap: anywhere;
     }
 
     .popup-note {
@@ -589,6 +630,12 @@
       transform: translateY(-2px);
     }
 
+    .popup-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
     .footer-box {
       margin-top: 32px;
       background: rgba(255, 255, 255, 0.65);
@@ -600,6 +647,7 @@
     }
 
     @media (max-width: 640px) {
+
       .navbar {
         flex-direction: column;
         gap: 15px;
@@ -642,152 +690,7 @@
         border-radius: 0;
       }
 
-  
-    .tool-note {
-      max-width: 720px;
-      margin: 0 auto 18px;
-      background: #eff6ff;
-      border: 2px solid #bfdbfe;
-      color: #1e3a8a;
-      border-radius: 20px;
-      padding: 16px 18px;
-      font-weight: 700;
-      line-height: 1.5;
-      text-align: center;
-    }
-
-    .setup-box {
-      background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 22px;
-      padding: 18px;
-      margin: 0 auto 20px;
-      text-align: left;
-    }
-
-    .setup-box label {
-      display: block;
-      font-size: 1rem;
-      font-weight: 900;
-      color: #1d4ed8;
-      margin-bottom: 8px;
-    }
-
-    .setup-box textarea {
-      width: 100%;
-      min-height: 110px;
-      resize: vertical;
-      border: 2px solid #cbd5e1;
-      border-radius: 16px;
-      padding: 12px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 1rem;
-      font-weight: 700;
-      color: #1f2937;
-      background: white;
-      outline: none;
-    }
-
-    .setup-box textarea:focus {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
-    }
-
-    .setup-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 12px;
-    }
-
-    .apply-btn {
-      border: none;
-      background: #10b981;
-      color: white;
-      padding: 11px 22px;
-      border-radius: 999px;
-      font-family: 'Quicksand', sans-serif;
-      font-size: 1rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 5px 0 #047857;
-      transition: 0.15s ease;
-    }
-
-    .apply-btn:hover {
-      background: #059669;
-      transform: translateY(-2px);
-    }
-
-    .help-text {
-      color: #64748b;
-      font-size: 0.9rem;
-      font-weight: 700;
-      line-height: 1.45;
-      margin: 0;
-    }
-
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-      margin-top: 28px;
-    }
-
-    .info-card {
-      background: white;
-      border-radius: 26px;
-      padding: 24px;
-      border: 3px solid #f3f4f6;
-      box-shadow: 0 8px 0 #e5e7eb;
-    }
-
-    .info-card h2 {
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: #2563eb;
-      margin: 0 0 10px;
-      letter-spacing: -0.01em;
-    }
-
-    .info-card p,
-    .info-card li {
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.65;
-      color: #4b5563;
-    }
-
-    .info-card ul {
-      margin: 0;
-      padding-left: 20px;
-    }
-
-    .wide-info {
-      margin-top: 24px;
-      background: white;
-      border-radius: 28px;
-      padding: 28px;
-      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.75);
-    }
-
-    .wide-info h2 {
-      font-size: 1.7rem;
-      font-weight: 900;
-      color: #1d4ed8;
-      margin: 0 0 12px;
-    }
-
-    .wide-info p {
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.7;
-      color: #4b5563;
-    }
-
-    .spinner-card {
+      .spinner-card {
         padding: 24px 14px;
         border-radius: 24px;
       }
@@ -818,6 +721,10 @@
         padding: 16px;
       }
 
+      .remove-option label {
+        font-size: 0.9rem;
+      }
+
       .info-grid {
         grid-template-columns: 1fr;
         padding: 0 16px;
@@ -828,12 +735,16 @@
         margin-right: 16px;
         padding: 24px;
       }
+
     }
+
   </style>
 </head>
 
 <body>
+
   <nav class="navbar">
+
     <a href="index.html" class="nav-left">
       <img src="logo.png" alt="ShabzLabs Logo" class="site-logo">
     </a>
@@ -845,33 +756,79 @@
       <a href="games.html" class="nav-item active">Games</a>
       <a href="about.html" class="nav-item">About</a>
     </div>
+
   </nav>
 
   <div class="page">
+
     <header class="hero-box">
+
       <div class="hero-content">
+
         <span class="welcome-pill">Classroom Tool</span>
-        <h1 class="menu-title">Name <span>Spinner</span> 🎡</h1>
+
+        <h1 class="menu-title">
+          Name <span>Spinner</span> 🎡
+        </h1>
 
         <div class="powered-by">
           Powered by <a href="https://shabzlabs.com">ShabzLabs.com</a>
         </div>
+
       </div>
+
     </header>
 
     <section class="section-box">
+
       <p class="tool-note">
         Use this classroom spinner to choose students, teams, activities, questions, or review prompts in a fair and simple way.
       </p>
 
       <div class="spinner-card">
+
         <div class="setup-box">
+
           <label for="nameInput">Names or choices</label>
-          <textarea id="nameInput" aria-label="Enter one name or choice per line"></textarea>
+
+          <textarea
+            id="nameInput"
+            aria-label="Enter one name or choice per line"
+          ></textarea>
+
           <div class="setup-actions">
-            <button class="apply-btn" type="button" onclick="applyNamesFromInput()">Update Spinner</button>
-            <p class="help-text">Enter one name or choice per line. Use first names, initials, nicknames, group names, or activity choices when appropriate.</p>
+
+            <button
+              id="applyBtn"
+              class="apply-btn"
+              type="button"
+              onclick="applyNamesFromInput()"
+            >
+              Update Spinner
+            </button>
+
+            <p class="help-text">
+              Enter one name or choice per line. Use first names, initials, nicknames, group names, or activity choices when appropriate.
+            </p>
+
           </div>
+
+        </div>
+
+        <!-- NEW CHECKBOX -->
+
+        <div class="remove-option">
+
+          <input
+            type="checkbox"
+            id="removeAfterSelection"
+            checked
+          >
+
+          <label for="removeAfterSelection">
+            Remove names after selected
+          </label>
+
         </div>
 
         <div class="remaining-pill">
@@ -879,111 +836,195 @@
         </div>
 
         <div class="wheel-wrap">
+
           <div class="pointer"></div>
+
           <svg id="wheel" viewBox="0 0 500 500"></svg>
+
         </div>
 
         <div class="button-row">
-          <button id="spinBtn" class="spin-btn" onclick="spinWheel()">SPIN! 🚀</button>
-          <button class="reset-btn" onclick="resetSpinner()">Reset Names 🔁</button>
+
+          <button
+            id="spinBtn"
+            class="spin-btn"
+            onclick="spinWheel()"
+          >
+            SPIN! 🚀
+          </button>
+
+          <button
+            id="resetBtn"
+            class="reset-btn"
+            onclick="resetSpinner()"
+          >
+            Reset Names 🔁
+          </button>
+
         </div>
 
-        <div id="result"></div>
+        <div id="result" role="status" aria-live="polite"></div>
+
       </div>
+
     </section>
 
-
     <section class="info-grid" aria-label="Name Spinner classroom information">
+
       <article class="info-card">
+
         <h2>About the Name Spinner</h2>
+
         <p>
           The ShabzLabs Name Spinner is a classroom selection tool for teachers, parents, and tutors.
           It can be used to choose names, groups, questions, reading turns, math prompts, review tasks,
           or activity choices during lessons.
         </p>
+
       </article>
 
       <article class="info-card">
+
         <h2>How Teachers Can Use It</h2>
+
         <p>
-          Add one name or choice per line, update the spinner, and press spin. After a name is selected,
-          it is removed from the wheel so the remaining choices still get a fair chance.
+          Add one name or choice per line, update the spinner, and press spin.
+          Enable "Remove names after selected" to remove each selected name from the wheel.
+          Uncheck the option to keep names on the spinner and allow them to be selected again.
         </p>
+
       </article>
 
       <article class="info-card">
+
         <h2>Fair Student Selection</h2>
+
         <p>
           A spinner can help make participation feel random and fair. It reduces repeated hand-picking,
           supports turn-taking, and helps more students take part in classroom routines and review games.
         </p>
+
       </article>
 
       <article class="info-card">
+
         <h2>Student Privacy Note</h2>
+
         <p>
           Teachers should avoid entering sensitive personal information. Use first names, initials,
           nicknames, group names, or activity labels when appropriate. The tool is intended for simple
           classroom use and does not require accounts or sign-ins.
         </p>
+
       </article>
 
       <article class="info-card">
+
         <h2>Classroom Ideas</h2>
+
         <ul>
           <li>Choose a student to answer a question.</li>
           <li>Select a partner or small group.</li>
           <li>Pick a vocabulary word or math problem.</li>
           <li>Choose a movement break or classroom helper.</li>
         </ul>
+
       </article>
 
       <article class="info-card">
+
         <h2>Learning and Routine Benefits</h2>
+
         <p>
           The spinner supports classroom routines, student engagement, speaking practice, review activities,
           and cooperative learning. It can also make transitions and participation more playful.
         </p>
+
       </article>
+
     </section>
 
     <section class="wide-info">
+
       <h2>Teacher Tip</h2>
+
       <p>
         Before spinning, explain how the selection will be used. For younger students, remind the class
         that the spinner is a fun way to take turns and that every result should be treated respectfully.
         For group work, enter team names instead of individual student names.
       </p>
+
     </section>
 
     <footer class="footer-box">
-      <p class="font-semibold text-blue-800 mb-2">© 2026 ShabzLabs</p>
+
+      <p class="font-semibold text-blue-800 mb-2">
+        © 2026 ShabzLabs
+      </p>
+
       <div class="flex justify-center gap-4 text-blue-600 font-normal flex-wrap">
+
         <a href="about.html" class="hover:underline">About</a>
+
         <span>|</span>
+
         <a href="privacy.html" class="hover:underline">Privacy Policy</a>
+
         <span>|</span>
+
         <a href="terms.html" class="hover:underline">Terms of Service</a>
+
         <span>|</span>
+
         <a href="contact.html" class="hover:underline">Contact</a>
+
       </div>
+
     </footer>
+
   </div>
 
+  <!-- WINNER POPUP -->
+
   <div id="winnerPopup" class="popup-overlay">
+
     <div class="popup-box">
-      <div class="popup-title">Selected Person</div>
+
+      <div class="popup-title">
+        Selected Person
+      </div>
+
       <div id="popupName" class="popup-name"></div>
-      <div id="popupNote" class="popup-note">This name has been removed from the spinner.</div>
+
+      <div id="popupNote" class="popup-note">
+        This name has been removed from the spinner.
+      </div>
 
       <div class="popup-buttons">
-        <button class="popup-btn close-btn" onclick="closePopup()">Close</button>
-        <button class="popup-btn again-btn" onclick="spinAgain()">Spin Again 🚀</button>
+
+        <button
+          class="popup-btn close-btn"
+          onclick="closePopup()"
+        >
+          Close
+        </button>
+
+        <button
+          id="spinAgainBtn"
+          class="popup-btn again-btn"
+          onclick="spinAgain()"
+        >
+          Spin Again 🚀
+        </button>
+
       </div>
+
     </div>
+
   </div>
 
   <script>
+
     let originalPeople = [
       { name: "Student 1", weight: 1 },
       { name: "Student 2", weight: 1 },
@@ -1004,360 +1045,844 @@
     ];
 
     const wheel = document.getElementById("wheel");
+
     const spinBtn = document.getElementById("spinBtn");
+
+    const resetBtn = document.getElementById("resetBtn");
+
+    const applyBtn = document.getElementById("applyBtn");
+
+    const spinAgainBtn = document.getElementById("spinAgainBtn");
+
     const result = document.getElementById("result");
+
     const winnerPopup = document.getElementById("winnerPopup");
+
     const popupName = document.getElementById("popupName");
+
     const popupNote = document.getElementById("popupNote");
+
     const remainingCount = document.getElementById("remainingCount");
+
     const nameInput = document.getElementById("nameInput");
 
+    const removeAfterSelection =
+      document.getElementById("removeAfterSelection");
+
     let currentRotation = 0;
+
     let isSpinning = false;
+
     let audioCtx = null;
 
     const SPIN_DURATION = 5000;
 
 
+    /* DEFAULT NAMES */
+
     function setDefaultNamesInTextarea() {
-      nameInput.value = originalPeople.map(person => person.name).join("\n");
+
+      nameInput.value = originalPeople
+        .map(person => person.name)
+        .join("\n");
+
     }
 
+
+    /* READ CUSTOM NAMES */
+
     function getNamesFromInput() {
+
       return nameInput.value
         .split(/\n+/)
         .map(name => name.trim())
         .filter(name => name.length > 0)
         .slice(0, 40)
         .map(name => ({ name, weight: 1 }));
+
     }
 
+
+    /* RESET WHEEL ROTATION */
+
+    function resetWheelRotation() {
+
+      currentRotation = 0;
+
+      wheel.style.transition = "none";
+
+      wheel.style.transform = "rotate(0deg)";
+
+      void wheel.getBoundingClientRect();
+
+      wheel.style.transition = "";
+
+    }
+
+
+    /* UPDATE SPINNER */
+
     function applyNamesFromInput() {
+
       if (isSpinning) return;
 
       const newPeople = getNamesFromInput();
 
       if (newPeople.length === 0) {
-        result.innerHTML = `<span class="winner">Add at least one name or choice first.</span>`;
+
+        result.innerHTML =
+          `<span class="winner">Add at least one name or choice first.</span>`;
+
         return;
+
       }
 
       closePopup();
+
       originalPeople = newPeople;
+
       people = [...originalPeople];
-      currentRotation = 0;
-      wheel.style.transform = `rotate(0deg)`;
+
+      resetWheelRotation();
+
       result.textContent = "";
+
       spinBtn.disabled = false;
+
       updateRemainingCount();
+
       drawWheel();
+
     }
+
+
+    /* REMAINING NAMES */
 
     function updateRemainingCount() {
+
       remainingCount.textContent = people.length;
 
+      spinBtn.disabled =
+        isSpinning || people.length === 0;
+
+      spinAgainBtn.disabled =
+        people.length === 0;
+
       if (people.length === 0) {
-        spinBtn.disabled = true;
-        result.innerHTML = `<span class="winner">All names have been selected! 🎉</span>`;
+
+        result.innerHTML =
+          `<span class="winner">All names have been selected! 🎉</span>`;
+
       }
+
     }
 
+
+    /* AUDIO */
+
     function startAudio() {
+
       try {
+
         if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+          audioCtx = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+          )();
+
         }
 
         if (audioCtx.state === "suspended") {
+
           audioCtx.resume();
+
         }
+
       } catch (e) {}
+
     }
 
+
     function playTick() {
+
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        if (!audioCtx) {
+
+          audioCtx = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+          )();
+
+        }
 
         const osc = audioCtx.createOscillator();
+
         const gain = audioCtx.createGain();
 
         osc.type = "sine";
-        osc.frequency.setValueAtTime(1800, audioCtx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(1400, audioCtx.currentTime + 0.08);
 
-        gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+        osc.frequency.setValueAtTime(
+          1800,
+          audioCtx.currentTime
+        );
+
+        osc.frequency.exponentialRampToValueAtTime(
+          1400,
+          audioCtx.currentTime + 0.08
+        );
+
+        gain.gain.setValueAtTime(
+          0.2,
+          audioCtx.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+          0.001,
+          audioCtx.currentTime + 0.08
+        );
 
         osc.connect(gain);
+
         gain.connect(audioCtx.destination);
 
         osc.start();
+
         osc.stop(audioCtx.currentTime + 0.08);
+
       } catch (e) {}
+
     }
 
+
     function playDing() {
+
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        if (!audioCtx) {
+
+          audioCtx = new (
+            window.AudioContext ||
+            window.webkitAudioContext
+          )();
+
+        }
 
         const osc1 = audioCtx.createOscillator();
+
         const osc2 = audioCtx.createOscillator();
+
         const gain = audioCtx.createGain();
 
         osc1.type = "sine";
-        osc1.frequency.setValueAtTime(880, audioCtx.currentTime);
+
+        osc1.frequency.setValueAtTime(
+          880,
+          audioCtx.currentTime
+        );
 
         osc2.type = "sine";
-        osc2.frequency.setValueAtTime(1320, audioCtx.currentTime);
 
-        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.8);
+        osc2.frequency.setValueAtTime(
+          1320,
+          audioCtx.currentTime
+        );
+
+        gain.gain.setValueAtTime(
+          0.3,
+          audioCtx.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+          0.001,
+          audioCtx.currentTime + 0.8
+        );
 
         osc1.connect(gain);
+
         osc2.connect(gain);
+
         gain.connect(audioCtx.destination);
 
         osc1.start();
+
         osc2.start();
 
         osc1.stop(audioCtx.currentTime + 0.8);
+
         osc2.stop(audioCtx.currentTime + 0.8);
+
       } catch (e) {}
+
     }
+
+
+    /* WHEEL GEOMETRY */
 
     function polarToCartesian(cx, cy, r, angleDeg) {
-      const angleRad = (angleDeg - 90) * Math.PI / 180;
+
+      const angleRad =
+        (angleDeg - 90) * Math.PI / 180;
 
       return {
+
         x: cx + r * Math.cos(angleRad),
+
         y: cy + r * Math.sin(angleRad)
+
       };
+
     }
 
-    function createSlicePath(cx, cy, r, startAngle, endAngle) {
-      const start = polarToCartesian(cx, cy, r, endAngle);
-      const end = polarToCartesian(cx, cy, r, startAngle);
-      const largeArcFlag = endAngle - startAngle <= 180 ? "0" : "1";
+
+    function createSlicePath(
+      cx,
+      cy,
+      r,
+      startAngle,
+      endAngle
+    ) {
+
+      /*
+        Draw a full circle when only one name remains.
+      */
+
+      if (endAngle - startAngle >= 359.999) {
+
+        return [
+          `M ${cx} ${cy - r}`,
+          `A ${r} ${r} 0 1 1 ${cx} ${cy + r}`,
+          `A ${r} ${r} 0 1 1 ${cx} ${cy - r}`,
+          "Z"
+        ].join(" ");
+
+      }
+
+      const start = polarToCartesian(
+        cx, cy, r, endAngle
+      );
+
+      const end = polarToCartesian(
+        cx, cy, r, startAngle
+      );
+
+      const largeArcFlag =
+        endAngle - startAngle <= 180 ? "0" : "1";
 
       return [
+
         `M ${cx} ${cy}`,
+
         `L ${start.x} ${start.y}`,
+
         `A ${r} ${r} 0 ${largeArcFlag} 0 ${end.x} ${end.y}`,
+
         "Z"
+
       ].join(" ");
+
     }
+
 
     function getTotalWeight() {
-      return people.reduce((sum, person) => sum + person.weight, 0);
+
+      return people.reduce(
+        (sum, person) => sum + person.weight,
+        0
+      );
+
     }
 
+
+    /* DRAW WHEEL */
+
     function drawWheel() {
+
       wheel.innerHTML = "";
 
       const centerX = 250;
+
       const centerY = 250;
+
       const radius = 230;
 
       if (people.length === 0) {
-        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+
+        const circle = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "circle"
+        );
+
         circle.setAttribute("cx", "250");
+
         circle.setAttribute("cy", "250");
+
         circle.setAttribute("r", "230");
+
         circle.setAttribute("fill", "#e5e7eb");
+
         circle.setAttribute("stroke", "#374151");
+
         circle.setAttribute("stroke-width", "10");
+
         wheel.appendChild(circle);
 
-        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        const text = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "text"
+        );
+
         text.setAttribute("x", "250");
+
         text.setAttribute("y", "250");
+
         text.setAttribute("fill", "#1f2937");
+
         text.setAttribute("font-size", "28");
+
         text.setAttribute("font-weight", "900");
+
         text.setAttribute("text-anchor", "middle");
+
         text.setAttribute("dominant-baseline", "middle");
+
         text.textContent = "Done!";
+
         wheel.appendChild(text);
 
         return;
+
       }
 
       const totalWeight = getTotalWeight();
+
       let currentAngle = 0;
 
       people.forEach((person, index) => {
-        const sliceAngle = (person.weight / totalWeight) * 360;
-        const startAngle = currentAngle;
-        const endAngle = currentAngle + sliceAngle;
-        const midAngle = startAngle + sliceAngle / 2;
 
-        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        path.setAttribute("d", createSlicePath(centerX, centerY, radius, startAngle, endAngle));
-        path.setAttribute("fill", colors[index % colors.length]);
+        const sliceAngle =
+          (person.weight / totalWeight) * 360;
+
+        const startAngle = currentAngle;
+
+        const endAngle = currentAngle + sliceAngle;
+
+        const midAngle =
+          startAngle + sliceAngle / 2;
+
+        const path = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "path"
+        );
+
+        path.setAttribute(
+          "d",
+          createSlicePath(
+            centerX,
+            centerY,
+            radius,
+            startAngle,
+            endAngle
+          )
+        );
+
+        path.setAttribute(
+          "fill",
+          colors[index % colors.length]
+        );
+
         path.setAttribute("stroke", "#ffffff");
+
         path.setAttribute("stroke-width", "3");
+
         wheel.appendChild(path);
 
-        const textPoint = polarToCartesian(centerX, centerY, 150, midAngle);
+        const textPoint = polarToCartesian(
+          centerX,
+          centerY,
+          150,
+          midAngle
+        );
 
-        const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        const text = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "text"
+        );
+
         text.setAttribute("x", textPoint.x);
+
         text.setAttribute("y", textPoint.y);
+
         text.setAttribute("fill", "#1f2937");
+
         text.setAttribute("font-size", "11");
+
         text.setAttribute("font-weight", "900");
+
         text.setAttribute("text-anchor", "middle");
-        text.setAttribute("dominant-baseline", "middle");
-        text.setAttribute("transform", `rotate(${midAngle + 90}, ${textPoint.x}, ${textPoint.y})`);
+
+        text.setAttribute(
+          "dominant-baseline",
+          "middle"
+        );
+
+        text.setAttribute(
+          "transform",
+          `rotate(${midAngle + 90}, ${textPoint.x}, ${textPoint.y})`
+        );
+
         text.textContent = person.name;
+
         wheel.appendChild(text);
 
         currentAngle += sliceAngle;
+
       });
 
-      const rim = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      const rim = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "circle"
+      );
+
       rim.setAttribute("cx", "250");
+
       rim.setAttribute("cy", "250");
+
       rim.setAttribute("r", "230");
+
       rim.setAttribute("fill", "none");
+
       rim.setAttribute("stroke", "#374151");
+
       rim.setAttribute("stroke-width", "10");
+
       wheel.appendChild(rim);
 
-      const hub = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      const hub = document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "circle"
+      );
+
       hub.setAttribute("cx", "250");
+
       hub.setAttribute("cy", "250");
+
       hub.setAttribute("r", "30");
+
       hub.setAttribute("fill", "white");
+
       hub.setAttribute("stroke", "#374151");
+
       hub.setAttribute("stroke-width", "6");
+
       wheel.appendChild(hub);
+
     }
 
+
+    /* RANDOMLY SELECT A PERSON */
+
     function pickWeightedPerson() {
+
       const totalWeight = getTotalWeight();
-      let randomValue = Math.random() * totalWeight;
+
+      let randomValue =
+        Math.random() * totalWeight;
 
       for (const person of people) {
+
         randomValue -= person.weight;
 
         if (randomValue <= 0) {
+
           return person;
+
         }
+
       }
 
       return people[people.length - 1];
+
     }
 
-    function getPersonAngle(personName) {
+
+    /* FIND THE SELECTED PERSON'S ANGLE */
+
+    function getPersonAngle(selectedPerson) {
+
       const totalWeight = getTotalWeight();
+
       let currentAngle = 0;
 
       for (const person of people) {
-        const sliceAngle = (person.weight / totalWeight) * 360;
-        const middleAngle = currentAngle + sliceAngle / 2;
 
-        if (person.name === personName) {
+        const sliceAngle =
+          (person.weight / totalWeight) * 360;
+
+        const middleAngle =
+          currentAngle + sliceAngle / 2;
+
+        if (person === selectedPerson) {
+
           return middleAngle;
+
         }
 
         currentAngle += sliceAngle;
+
       }
 
       return 0;
+
     }
 
-    function removeSelectedPerson(personName) {
-      people = people.filter(person => person.name !== personName);
-      updateRemainingCount();
-      drawWheel();
-    }
 
-    function openPopup(name) {
-      popupName.textContent = name;
+    /* REMOVE THE SELECTED ENTRY */
 
-      if (people.length > 1) {
-        popupNote.textContent = "This name has been removed from the spinner.";
-      } else {
-        popupNote.textContent = "That was the final name!";
+    function removeSelectedPerson(selectedPerson) {
+
+      const index = people.indexOf(selectedPerson);
+
+      if (index !== -1) {
+
+        people.splice(index, 1);
+
       }
 
-      winnerPopup.classList.add("show");
+      updateRemainingCount();
+
+      drawWheel();
+
     }
+
+
+    /* WINNER POPUP */
+
+    function openPopup(name, wasRemoved) {
+
+      popupName.textContent = name;
+
+      if (!wasRemoved) {
+
+        popupNote.textContent =
+          "This name will remain on the spinner.";
+
+      } else if (people.length === 0) {
+
+        popupNote.textContent =
+          "That was the final name!";
+
+      } else {
+
+        popupNote.textContent =
+          "This name has been removed from the spinner.";
+
+      }
+
+      spinAgainBtn.disabled =
+        people.length === 0;
+
+      winnerPopup.classList.add("show");
+
+    }
+
 
     function closePopup() {
+
       winnerPopup.classList.remove("show");
+
     }
+
 
     function spinAgain() {
+
+      if (people.length === 0) return;
+
       closePopup();
+
       spinWheel();
+
     }
+
+
+    /* RESET ALL NAMES */
 
     function resetSpinner() {
+
+      if (isSpinning) return;
+
       closePopup();
+
       people = [...originalPeople];
-      currentRotation = 0;
-      wheel.style.transform = `rotate(0deg)`;
+
+      resetWheelRotation();
+
       result.textContent = "";
+
       spinBtn.disabled = false;
+
       updateRemainingCount();
+
       drawWheel();
+
     }
 
+
+    /* SPIN THE WHEEL */
+
     function spinWheel() {
+
       if (isSpinning || people.length === 0) return;
 
       closePopup();
+
       startAudio();
 
       isSpinning = true;
+
       spinBtn.disabled = true;
+
+      resetBtn.disabled = true;
+
+      applyBtn.disabled = true;
+
+      removeAfterSelection.disabled = true;
+
       result.textContent = "Spinning...";
 
-      const selectedPerson = pickWeightedPerson();
-      const targetAngle = getPersonAngle(selectedPerson.name);
+      /*
+        Read the checkbox before the spin begins.
+        If checked, the selected name is removed.
+        If unchecked, the selected name stays.
+      */
+
+      const shouldRemove =
+        removeAfterSelection.checked;
+
+      const selectedPerson =
+        pickWeightedPerson();
+
+      const targetAngle =
+        getPersonAngle(selectedPerson);
 
       const pointerAngle = 0;
-      const correction = pointerAngle - targetAngle;
+
+      const correction =
+        pointerAngle - targetAngle;
 
       const extraSpins = 360 * 8;
-      const sectionSize = (selectedPerson.weight / getTotalWeight()) * 360;
-      const randomOffset = Math.random() * (sectionSize * 0.55) - (sectionSize * 0.275);
 
-      currentRotation += extraSpins + correction + randomOffset;
+      const sectionSize =
+        (selectedPerson.weight / getTotalWeight()) * 360;
 
-      wheel.style.transform = `rotate(${currentRotation}deg)`;
+      const randomOffset =
+        Math.random() * (sectionSize * 0.55)
+        - (sectionSize * 0.275);
+
+      /*
+        Account for the wheel's existing rotation
+        so consecutive spins land on the correct name.
+      */
+
+      const desiredRotation =
+        ((correction + randomOffset) % 360 + 360) % 360;
+
+      const normalizedRotation =
+        ((currentRotation % 360) + 360) % 360;
+
+      const rotationDifference =
+        (desiredRotation - normalizedRotation + 360) % 360;
+
+      currentRotation +=
+        extraSpins + rotationDifference;
+
+      wheel.style.transform =
+        `rotate(${currentRotation}deg)`;
 
       const ticks = 38;
 
       for (let i = 0; i < ticks; i++) {
+
         let t = i / ticks;
-        let delay = (1 - Math.pow(1 - t, 3)) * SPIN_DURATION;
+
+        let delay =
+          (1 - Math.pow(1 - t, 3)) * SPIN_DURATION;
 
         setTimeout(() => {
+
           if (isSpinning) playTick();
+
         }, delay);
+
       }
 
       setTimeout(() => {
+
         playDing();
 
-        result.innerHTML = `Selected: <span class="winner">${selectedPerson.name}</span> 🎉`;
         isSpinning = false;
 
-        openPopup(selectedPerson.name);
-        removeSelectedPerson(selectedPerson.name);
+        /*
+          Only remove the selected person when
+          the checkbox is checked.
+        */
 
-        if (people.length > 0) {
-          spinBtn.disabled = false;
+        if (shouldRemove) {
+
+          removeSelectedPerson(selectedPerson);
+
+        } else {
+
+          updateRemainingCount();
+
         }
+
+        /*
+          Display the selected name safely.
+        */
+
+        result.textContent = "Selected: ";
+
+        const winnerSpan = document.createElement("span");
+
+        winnerSpan.className = "winner";
+
+        winnerSpan.textContent = selectedPerson.name;
+
+        result.appendChild(winnerSpan);
+
+        result.appendChild(
+          document.createTextNode(" 🎉")
+        );
+
+        openPopup(
+          selectedPerson.name,
+          shouldRemove
+        );
+
+        resetBtn.disabled = false;
+
+        applyBtn.disabled = false;
+
+        removeAfterSelection.disabled = false;
+
+        spinBtn.disabled = people.length === 0;
+
       }, SPIN_DURATION);
+
     }
 
+
+    /* INITIALIZE SPINNER */
+
     setDefaultNamesInTextarea();
+
     updateRemainingCount();
+
     drawWheel();
+
   </script>
+
 </body>
 </html>
